@@ -3,7 +3,7 @@
 
 # k3s version — pin to a specific release for reproducibility.
 # Find latest: https://github.com/k3s-io/k3s/releases
-k3s_version: v1.31.3+k3s1
+k3s_version: v1.36.2+k3s1
 
 # Shared cluster token — all nodes use this to authenticate.
 # Generate one: openssl rand -base64 64 | tr -d '\n'
@@ -28,6 +28,7 @@ extra_server_args: "--disable traefik --disable servicelb"
 # {{ ansible_host }} evaluates per-node, setting the correct node IP.
 server_config_yaml: |
   node-ip: "{{ ansible_host }}"
+  flannel-iface: "{{ ansible_default_ipv4.interface }}"
   tls-san:
     - 192.168.0.104
     - 192.168.0.105
@@ -37,3 +38,4 @@ server_config_yaml: |
 # Written verbatim to /etc/rancher/k3s/config.yaml on each agent node.
 agent_config_yaml: |
   node-ip: "{{ ansible_host }}"
+  flannel-iface: "{{ ansible_default_ipv4.interface }}"
